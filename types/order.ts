@@ -64,6 +64,7 @@ export type OrderDetailsResponse = {
   isExpired: boolean
   expiresAt: string
   createdAt: string,
+  isCancellable: boolean,
   orderItems: OrderItem[]
   payment: PaymentSummaryResponse
   timeline: OrderStatusHistoryResponse[]

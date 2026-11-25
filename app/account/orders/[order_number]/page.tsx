@@ -1,3 +1,5 @@
+import { CancelOrderDialog } from "@/components/account/orders/detail/cancel-order-dialog"
+import { OrderCancelledBanner } from "@/components/account/orders/detail/order-cancelled-banner"
 import { OrderDetailAddressCard } from "@/components/account/orders/detail/order-detail-address-card"
 import { OrderDetailBanner } from "@/components/account/orders/detail/order-detail-banner"
 import { OrderDetailHeader } from "@/components/account/orders/detail/order-detail-header"
@@ -9,7 +11,7 @@ import { OrderNotFound } from "@/components/account/orders/detail/order-not-foun
 import { PaymentExpiredBanner } from "@/components/account/orders/detail/payment-expired-banner"
 import { PaymentReceivedBanner } from "@/components/account/orders/detail/payment-received-banner"
 import { apiServer } from "@/lib/api-server"
-import { OrderDetailsResponse } from "@/types/order"
+import { OrderDetailsResponse, OrderStatus, PaymentAction } from "@/types/order"
 
 export const metadata = {
   title: "Kartify - Order details",
@@ -32,12 +34,24 @@ export default async function OrderDetailPage({ params }: Props) {
     return (
       <div className="mx-auto w-full max-w-4xl space-y-6">
         
-        <OrderDetailHeader
-          orderNumber={payload.orderNumber} 
-          createdAt={payload.createdAt} 
-          orderStatus={payload.status}
-          isExpired={payload.isExpired}
-        />
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <OrderDetailHeader
+            orderNumber={payload.orderNumber} 
+            createdAt={payload.createdAt} 
+            orderStatus={payload.status}
+            isExpired={payload.isExpired}
+          />
+          {
+            payload.isCancellable && (
+              <div className="w-full md:w-auto md:shrink-0">
+                <CancelOrderDialog 
+                  orderNumber={payload.orderNumber}
+                  orderStatus={payload.status}
+                />
+              </div>
+            )
+          }
+        </div>
 
         {
           payload.paymentAction !== "NONE" && (
@@ -49,9 +63,11 @@ export default async function OrderDetailPage({ params }: Props) {
           )
         }
 
-        {
-          payload.paymentAction === "NONE" && payload.isExpired  ? <PaymentExpiredBanner /> : <PaymentReceivedBanner />
-        }
+        <OrderBanner
+          status={payload.status}
+          paymentAction={payload.paymentAction}
+          isExpired={payload.isExpired}
+        />
   
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_18rem] md:items-start">
           <div className="contents md:flex md:flex-col md:gap-6">
@@ -101,5 +117,20 @@ export default async function OrderDetailPage({ params }: Props) {
   } catch (error) {
     return <OrderNotFound />
   }
+
+}
+
+
+const OrderBanner = ({status, paymentAction, isExpired}: { status: OrderStatus, paymentAction: PaymentAction, isExpired: boolean }) => {
+  
+  if(status == "CANCELLED"){
+    return <OrderCancelledBanner />
+  }
+
+  if(paymentAction === "NONE" && isExpired){
+    return <PaymentExpiredBanner />
+  }
+
+  return <PaymentReceivedBanner />
 
 }

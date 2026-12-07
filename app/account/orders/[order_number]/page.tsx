@@ -39,7 +39,6 @@ export default async function OrderDetailPage({ params }: Props) {
             orderNumber={payload.orderNumber} 
             createdAt={payload.createdAt} 
             orderStatus={payload.status}
-            isExpired={payload.isExpired}
           />
           {
             payload.isCancellable && (
@@ -63,11 +62,7 @@ export default async function OrderDetailPage({ params }: Props) {
           )
         }
 
-        <OrderBanner
-          status={payload.status}
-          paymentAction={payload.paymentAction}
-          isExpired={payload.isExpired}
-        />
+        <OrderBanner status={payload.status} />
   
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_18rem] md:items-start">
           <div className="contents md:flex md:flex-col md:gap-6">
@@ -94,7 +89,6 @@ export default async function OrderDetailPage({ params }: Props) {
               <OrderDetailPaymentCard 
                 paymentMethod={payload.payment.paymentMethod}
                 paymentStatus={payload.payment.status}
-                isExpired={payload.isExpired}
               />
             </div>
             <div className="order-4 md:order-0">
@@ -121,14 +115,10 @@ export default async function OrderDetailPage({ params }: Props) {
 }
 
 
-const OrderBanner = ({status, paymentAction, isExpired}: { status: OrderStatus, paymentAction: PaymentAction, isExpired: boolean }) => {
+const OrderBanner = ({status }: { status: OrderStatus }) => {
   
   if(status == "CANCELLED"){
     return <OrderCancelledBanner />
-  }
-
-  if(paymentAction === "NONE" && isExpired){
-    return <PaymentExpiredBanner />
   }
 
   return <PaymentReceivedBanner />

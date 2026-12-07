@@ -1,16 +1,14 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { OrderStatusBadge } from "./order-status-badge"
-import { OrderStatus, PaymentMethod, PaymentStatus } from "@/types/order"
+import { OrderStatus, PaymentMethod, PaymentStatus, paymentStatusBadgeClasses, paymentStatusLabels } from "@/types/order"
 import { Badge } from "@/components/ui/badge"
 
 
 type OrderDetailPaymentCardProps = {
   paymentMethod: PaymentMethod,
   paymentStatus: PaymentStatus
-  isExpired: boolean
 }
 
-export function OrderDetailPaymentCard({ paymentMethod, paymentStatus, isExpired }: OrderDetailPaymentCardProps) {
+export function OrderDetailPaymentCard({ paymentMethod, paymentStatus }: OrderDetailPaymentCardProps) {
   return (
     <section aria-labelledby="order-payment-heading">
       <Card>
@@ -30,13 +28,7 @@ export function OrderDetailPaymentCard({ paymentMethod, paymentStatus, isExpired
             <div className="flex items-center justify-between gap-3">
               <dt className="text-muted-foreground">Status</dt>
               <dd>
-                {
-                  isExpired ? (
-                    <Badge variant="destructive">Expired</Badge>
-                  ) : (
-                    <Badge variant="outline">{paymentStatus}</Badge>
-                  )
-                }
+                <Badge className={paymentStatusBadgeClasses[paymentStatus]}>{paymentStatusLabels[paymentStatus]}</Badge>
               </dd>
             </div>
 

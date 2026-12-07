@@ -2,12 +2,13 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import apiClient from "@/lib/api-client";
 import { moneyFormat, toReadableDate } from "@/lib/helper";
 import { cn } from "@/lib/utils";
 import { ApiError } from "@/types/api-error";
-import { OrderResponse, OrderStatus } from "@/types/order";
+import { OrderResponse, OrderStatus, orderStatusBadgeClasses, orderStatusLabel } from "@/types/order";
 import { Paginate } from "@/types/paginate";
 import { isAxiosError } from "axios";
 import Link from "next/link";
@@ -41,13 +42,9 @@ export default function CardList({ orders }: CardListProps){
                             {toReadableDate(order.createdAt)}
                           </p>
                         </div>
-                        {
-                          order.isExpired ? (
-                            <Badge variant="destructive">Expired</Badge>
-                          ) : (
-                            <OrderBadgeStatus status={order.status} />
-                          )
-                        }
+                        <Badge className={`${orderStatusBadgeClasses[order.status]}`}>
+                          {orderStatusLabel[order.status]}
+                        </Badge>
                       </div>
 
                       <ul className="space-y-2.5">
@@ -86,13 +83,11 @@ export default function CardList({ orders }: CardListProps){
                         </span>
                       </div>
                       <div className="flex flex-col gap-2">
-                        {
-                          order.paymentAction === "PAY" && order.checkoutUrl && (
-                            <a href={order.checkoutUrl} target="_blank" className={cn(buttonVariants({ variant: "default" }), "w-full")}>
-                              Pay now
-                            </a>
+                        <PayButton orderNumber={order.orderNumber} />
+                        {/* {
+                          order.isPayable && (
                           )
-                        }
+                        } */}
                         {
                           order.paymentAction === "RETRY" && (
                             <RetryPayment 
@@ -170,30 +165,41 @@ const RetryPayment = ({ orderNumber }: { orderNumber: string }) => {
 }
 
 
-// Order Status Badge
-const OrderBadgeStatus = ({ status }: { status: OrderStatus }) => {
+// Pay button
+const PayButton = ({ orderNumber }: { orderNumber: string }) => {
+  
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
 
-  switch (status) {
-    case "PAID":
-      return <Badge>{status}</Badge>
-    case "PENDING":
-      return (
-        <Badge
-          variant="outline"
-          className="border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
-        >
-          Waiting for payment
-        </Badge>
-      )
-    case "PROCESSING":
-    case "DELIVERED":
-      return <Badge variant="secondary">{status}</Badge>
-    case "CANCELLED":
-      return <Badge variant="secondary" className="text-muted-foreground">{status}</Badge>
-    case "SHIPPED":
-      return  <Badge variant="outline">{status}</Badge>
-    default:
-      return <Badge variant="outline">{status}</Badge>
+  const pay = async () => {
+
+    if(isSubmitting) return
+
+    try {
+
+      setIsSubmitting(true)
+
+      const response = await apiClient.get(`/api/orders/${orderNumber}/pay`);
+      window.location.href = response.data
+    } catch (error) {
+      let message = "Something went wrong.";
+
+      if (isAxiosError(error)) {
+        message = error.response?.data?.message ?? message;
+      }
+
+      toast.add({
+        type: "Error",
+        description: message
+      });
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
+  return (
+    <Button onClick={pay}>
+      { isSubmitting && <Spinner className="size-3"/> }
+      Pay now
+    </Button>
+  )
 }

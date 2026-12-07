@@ -1,18 +1,16 @@
 import Link from "next/link"
 import { ChevronLeft } from "lucide-react"
-import { OrderStatusBadge } from "./order-status-badge"
 import { toReadableDate } from "@/lib/helper"
-import { OrderStatus } from "@/types/order"
+import { OrderStatus, orderStatusBadgeClasses, orderStatusLabel } from "@/types/order"
 import { Badge } from "@/components/ui/badge"
 
 type OrderDetailHeaderProps = {
   orderNumber: string,
   createdAt: string,
   orderStatus: OrderStatus
-  isExpired: boolean
 }
 
-export function OrderDetailHeader({ orderNumber, createdAt, orderStatus, isExpired }: OrderDetailHeaderProps) {
+export function OrderDetailHeader({ orderNumber, createdAt, orderStatus }: OrderDetailHeaderProps) {
   return (
     <header className="space-y-4">
       <Link
@@ -28,13 +26,9 @@ export function OrderDetailHeader({ orderNumber, createdAt, orderStatus, isExpir
           <h1 className="text-xl font-semibold">
             Order { orderNumber }
           </h1>
-          {
-            isExpired ? (
-              <Badge variant="destructive">Expired</Badge>
-            ) : (
-              <OrderStatusBadge status={orderStatus} />
-            )
-          }
+          <Badge className={`${orderStatusBadgeClasses[orderStatus]}`}>
+            {orderStatusLabel[orderStatus]}
+          </Badge>
         </div>
 
         <p className="text-sm text-muted-foreground">Placed { toReadableDate(createdAt) }</p>

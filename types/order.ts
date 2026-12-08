@@ -55,7 +55,6 @@ export type OrderResponse = {
   total: number
   itemCount: number
   paymentAction: PaymentAction
-  isPayable: boolean
   expiresAt: string
   createdAt: string
   orderItems: OrderItem[]
@@ -102,7 +101,6 @@ export type OrderDetailsResponse = {
   shippingCountry: string
   notes: string
   paymentAction: PaymentAction
-  isPayable: boolean
   expiresAt: string
   createdAt: string,
   isCancellable: boolean,

@@ -1,5 +1,6 @@
 import { CancelOrderDialog } from "@/components/account/orders/detail/cancel-order-dialog"
 import { OrderCancelledBanner } from "@/components/account/orders/detail/order-cancelled-banner"
+import { OrderDeliveredBanner } from "@/components/account/orders/detail/order-delivered-banner"
 import { OrderDetailAddressCard } from "@/components/account/orders/detail/order-detail-address-card"
 import { OrderDetailBanner } from "@/components/account/orders/detail/order-detail-banner"
 import { OrderDetailHeader } from "@/components/account/orders/detail/order-detail-header"
@@ -8,8 +9,9 @@ import { OrderDetailPaymentCard } from "@/components/account/orders/detail/order
 import { OrderDetailSummaryCard } from "@/components/account/orders/detail/order-detail-summary-card"
 import { OrderDetailTimeline } from "@/components/account/orders/detail/order-detail-timeline"
 import { OrderNotFound } from "@/components/account/orders/detail/order-not-found"
-import { PaymentExpiredBanner } from "@/components/account/orders/detail/payment-expired-banner"
-import { PaymentReceivedBanner } from "@/components/account/orders/detail/payment-received-banner"
+import { OrderPaidBanner } from "@/components/account/orders/detail/order-paid-banner"
+import { OrderProcessingBanner } from "@/components/account/orders/detail/order-processing-banner"
+import { OrderShippedBanner } from "@/components/account/orders/detail/order-shipped-banner"
 import { apiServer } from "@/lib/api-server"
 import { OrderDetailsResponse, OrderStatus, PaymentAction } from "@/types/order"
 
@@ -54,15 +56,14 @@ export default async function OrderDetailPage({ params }: Props) {
 
         {
           payload.paymentAction !== "NONE" && (
-            <OrderDetailBanner 
+            <OrderDetailBanner
               paymentAction={payload.paymentAction}
-              checkoutUrl={payload.payment.checkoutUrl}
               orderNumber={payload.orderNumber}
             />
           )
         }
 
-        <OrderBanner status={payload.status} />
+        {payload.paymentAction === "NONE" && <OrderBanner status={payload.status} />}
   
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_18rem] md:items-start">
           <div className="contents md:flex md:flex-col md:gap-6">
@@ -121,6 +122,18 @@ const OrderBanner = ({status }: { status: OrderStatus }) => {
     return <OrderCancelledBanner />
   }
 
-  return <PaymentReceivedBanner />
+  if(status == "SHIPPED") {
+    return <OrderShippedBanner />
+  }
+
+  if(status == "PROCESSING"){
+    return <OrderProcessingBanner />
+  }
+
+  if(status == "DELIVERED"){
+    return <OrderDeliveredBanner />
+  }
+
+  return <OrderPaidBanner />
 
 }

@@ -13,13 +13,13 @@ import { Paginate } from "@/types/paginate";
 import { isAxiosError } from "axios";
 import Link from "next/link";
 import { useState } from "react";
+import PayButton from "./pay-button";
 
 type CardListProps = {
   orders: Paginate<OrderResponse>
 }
 
 export default function CardList({ orders }: CardListProps){
-
   return (
     <>
       <ul className="space-y-4">
@@ -83,11 +83,7 @@ export default function CardList({ orders }: CardListProps){
                         </span>
                       </div>
                       <div className="flex flex-col gap-2">
-                        <PayButton orderNumber={order.orderNumber} />
-                        {/* {
-                          order.isPayable && (
-                          )
-                        } */}
+                        { order.paymentAction === "PAY" && (<PayButton orderNumber={order.orderNumber} /> ) }
                         {
                           order.paymentAction === "RETRY" && (
                             <RetryPayment 
@@ -107,9 +103,6 @@ export default function CardList({ orders }: CardListProps){
           })
         }
       </ul>
-      
-      {/* TODO(logic): pagination */}
-      
     </>
   )
 }
@@ -162,44 +155,4 @@ const RetryPayment = ({ orderNumber }: { orderNumber: string }) => {
   }
 
   return <Button onClick={retry} disabled={isRetrying}>Try again</Button>
-}
-
-
-// Pay button
-const PayButton = ({ orderNumber }: { orderNumber: string }) => {
-  
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
-
-  const pay = async () => {
-
-    if(isSubmitting) return
-
-    try {
-
-      setIsSubmitting(true)
-
-      const response = await apiClient.get(`/api/orders/${orderNumber}/pay`);
-      window.location.href = response.data
-    } catch (error) {
-      let message = "Something went wrong.";
-
-      if (isAxiosError(error)) {
-        message = error.response?.data?.message ?? message;
-      }
-
-      toast.add({
-        type: "Error",
-        description: message
-      });
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  return (
-    <Button onClick={pay}>
-      { isSubmitting && <Spinner className="size-3"/> }
-      Pay now
-    </Button>
-  )
 }

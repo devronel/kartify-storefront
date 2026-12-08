@@ -1,21 +1,20 @@
 "use client"
 
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { toast } from "@/components/ui/toast"
 import apiClient, { isAxiosError } from "@/lib/api-client"
-import { cn } from "@/lib/utils"
 import { ApiError } from "@/types/api-error"
 import { PaymentAction } from "@/types/order"
 import { useState } from "react"
+import PayButton from "../pay-button"
 
 type OrderDetailBannerProp = {
   paymentAction: PaymentAction
-  checkoutUrl: string
   orderNumber: string
 }
 
-export function OrderDetailBanner({ paymentAction, checkoutUrl, orderNumber }: OrderDetailBannerProp) {
+export function OrderDetailBanner({ paymentAction, orderNumber }: OrderDetailBannerProp) {
 
   const [isRetrying, setIsRetrying] = useState<boolean>(false)
   
@@ -77,13 +76,7 @@ export function OrderDetailBanner({ paymentAction, checkoutUrl, orderNumber }: O
           </div>
 
           <div className="flex flex-col gap-2 sm:items-end">
-            {
-              paymentAction === "PAY" && checkoutUrl && (
-                <a href={checkoutUrl} target="_blank" className={cn(buttonVariants({ variant: "default" }), "w-full")}>
-                  Pay now
-                </a>
-              )
-            }
+            { paymentAction === "PAY" && ( <PayButton orderNumber={orderNumber} /> ) }
             {
               paymentAction === "RETRY" && (
                 <Button onClick={retry} disabled={isRetrying}>Try again</Button>

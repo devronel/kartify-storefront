@@ -10,9 +10,10 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { isAxiosError } from "@/lib/api-client";
 import { ValidationErrorResponse } from "@/types/api-error";
-import { Eye, EyeOff } from "lucide-react";
+import { CheckCircle2Icon, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { RegisterRequest } from "@/types/auth";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type ValidationError = Record<string, string>
 
@@ -22,6 +23,7 @@ export default function Form() {
     const [errors, setErrors] = useState<ValidationError>({});
     const [agreed, setAgreed] = useState<boolean>(false)
     const [isButtonLoading, setIsButtonLoading] = useState<boolean>(false)
+    const [isRegistrationSuccess, setIsRegistrationSuccess] = useState<boolean>(false)
     const [data, setData] = useState<RegisterRequest>({
       firstName: '',
       lastName: '',
@@ -47,6 +49,7 @@ export default function Form() {
       try {
         
         setIsButtonLoading(true)
+        setIsRegistrationSuccess(false)
         
         const userInfo = {
           firstName: data.firstName,
@@ -65,7 +68,10 @@ export default function Form() {
           password: '',
           confirmPassword: ''
         })
+
         setErrors({})
+
+        setIsRegistrationSuccess(true)
 
       } catch (err) {
         if(err instanceof Error){
@@ -103,7 +109,19 @@ export default function Form() {
 
     return (
         <>
-          <button className="w-full flex items-center justify-center gap-3 border border-primary rounded-xl py-3 px-4 text-sm font-medium text-foreground hover:bg-primary transition-colors">
+          {
+            isRegistrationSuccess && (
+              <Alert className="mb-5 bg-green-600">
+                <CheckCircle2Icon />
+                <AlertTitle>Account Created Successfully!</AlertTitle>
+                <AlertDescription className="text-white">
+                  Your account has been successfully created! Welcome to Kartify. 
+                  Please verify your email address to activate your account and enjoy all our features.
+                </AlertDescription>
+              </Alert>
+            )
+          }
+          <button className="w-full flex items-center justify-center gap-3 border border-primary py-3 px-4 text-sm font-medium text-foreground hover:bg-primary transition-colors">
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
@@ -161,31 +179,14 @@ export default function Form() {
           <Field>
             <FieldLabel htmlFor="password">Confirm password</FieldLabel>
             <Input 
-            value={data.confirmPassword} 
-            onChange={handleOnChange} 
-            name="confirmPassword" 
-            type={showPassword ? "text" : "password"}
-            id="password" 
-            placeholder="Re-enter your password" 
+              value={data.confirmPassword} 
+              onChange={handleOnChange} 
+              name="confirmPassword" 
+              type={showPassword ? "text" : "password"}
+              id="password" 
+              placeholder="Re-enter your password" 
             />
           </Field>
-
-          <label className="flex items-start gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              name="agreed"
-              checked={agreed}
-              onChange={(e) => setAgreed(e.target.checked)}
-              required
-              className="mt-0.5 w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900/20"
-            />
-            <span className="text-sm text-foreground">
-              I agree to the{" "}
-              <Link href="#" className="underline hover:text-primary">Terms of Service</Link>
-              {" "}and{" "}
-              <Link href="#" className="underline hover:text-primary">Privacy Policy</Link>.
-            </span>
-          </label>
 
           <Button type="submit" disabled={isButtonLoading} size="lg" className={`w-full cursor-pointer`}>
             Create Account

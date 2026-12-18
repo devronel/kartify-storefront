@@ -30,7 +30,7 @@ export default async function VerifyEmail({ searchParams }: Props) {
 
     await apiServer(`/api/verify-email?token=${token}`)
   
-    return <VerifyEmailAddress />
+    return <VerifyEmailAddress token={token} />
 
   } catch (error: unknown) {
 

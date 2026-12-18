@@ -1,4 +1,5 @@
 import ProductList from "@/components/shop/product-list";
+import { apiServer } from "@/lib/api-server";
 
 export const metadata = {
   title: "Shop the Best Deals Online",
@@ -6,7 +7,9 @@ export const metadata = {
     "Discover a wide range of products at unbeatable prices. Shop electronics, fashion, home essentials, and more with fast shipping and secure checkout.",
 };
 
-export default function Shop() {
+export default async function Shop() {
+
+  const response = await apiServer(`/api/products`);
 
   return (
     <div className="min-h-screen bg-background">

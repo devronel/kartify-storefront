@@ -6,6 +6,7 @@ export type ValidationErrorResponse = {
 }
 
 export type ApiError = {
+  code: string,
   error?: string
   message: string,
 }

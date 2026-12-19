@@ -144,7 +144,7 @@ const RetryPayment = ({ orderNumber }: { orderNumber: string }) => {
       const { data } = error.response
 
       toast.add({
-        type: "Error",
+        type: "error",
         description: data.message ?? data.error,
         priority: "high",
       })

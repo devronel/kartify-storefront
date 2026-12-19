@@ -118,7 +118,7 @@ export default function CheckoutDetails({ checkoutDetails } : CheckoutDetailsPro
       }
 
       toast.add({
-        type: "Error",
+        type: "error",
         description: "Something went wrong. Please try again.",
         priority: "high",
       })

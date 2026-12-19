@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { toast } from "@/components/ui/toast"
 import apiClient, { isAxiosError } from "@/lib/api-client"
+import { ApiError } from "@/types/api-error"
 import { useState } from "react"
 
 export default function PayButton({ orderNumber }: { orderNumber: string }) {
@@ -22,12 +23,12 @@ export default function PayButton({ orderNumber }: { orderNumber: string }) {
 
       let message = "Something went wrong.";
       
-      if (isAxiosError(error)) {
+      if (isAxiosError<ApiError>(error)) {
         message = error.response?.data?.message ?? message;
       }
 
       toast.add({
-        type: "Error",
+        type: "error",
         description: message
       });
     } finally {

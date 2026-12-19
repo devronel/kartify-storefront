@@ -53,14 +53,7 @@ export default function Register() {
             <span className="text-2xl font-bold text-foreground tracking-tight">Kartify</span>
           </div>
 
-          <h1 className="text-3xl font-bold text-foreground mb-2">Create your account</h1>
-          <p className="text-foreground mb-8">
-            Already have an account?{" "}
-            <Link href="/login" className="text-foreground font-semibold hover:underline">
-              Sign in
-            </Link>
-          </p>
-
+          {/* Register Form */}
           <Form />
 
           <p className="mt-8 text-center text-xs text-slate-400">

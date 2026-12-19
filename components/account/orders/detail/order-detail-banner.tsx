@@ -49,7 +49,7 @@ export function OrderDetailBanner({ paymentAction, orderNumber }: OrderDetailBan
       const { data } = error.response
 
       toast.add({
-        type: "Error",
+        type: "error",
         description: data.message ?? data.error,
         priority: "high",
       })

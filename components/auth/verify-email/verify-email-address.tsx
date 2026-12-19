@@ -31,7 +31,7 @@ export default function VerifyEmailAddress({ token }: { token: string }){
 
       if(isAxiosError<ApiError>(error)){
         toast.add({
-          type: "Error",
+          type: "error",
           description: error.response?.data.message
         })
         
@@ -39,7 +39,7 @@ export default function VerifyEmailAddress({ token }: { token: string }){
       }
 
       toast.add({
-        type: "Error",
+        type: "error",
         description: "Something's wrong."
       })
     } finally {

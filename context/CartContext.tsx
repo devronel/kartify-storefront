@@ -36,11 +36,7 @@ export function CartProvider({ children, cartItemCount, cart }: CartProviderProp
         setCartItems(res.data.items);
         setHasUnavailableItems(res.data.hasUnavailableItems)
     } catch (error: unknown) {
-
-      if(isAxiosError(error)){
-        console.error('Failed to update cart context:', error);
-      }
-
+      
     }
 
   }

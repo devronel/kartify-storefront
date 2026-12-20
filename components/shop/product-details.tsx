@@ -70,21 +70,6 @@ type ProductDetailProps = {
   variantAttributes: ProductAttribute[]
 }
 
-const product: Product = {
-  id: "minimal-watch",
-  name: "Minimal Watch",
-  price: 129.99,
-  originalPrice: 169.99,
-  description:
-    "A sleek and modern timepiece designed for everyday wear. Crafted with a stainless steel case, genuine leather strap, and scratch-resistant sapphire crystal glass. Water-resistant up to 30 meters.",
-  images: ["/vercel.svg", "/vercel.svg", "/vercel.svg", "/vercel.svg"],
-  colors: ["#000000", "#8B4513", "#C0C0C0"],
-  sizes: ["One Size"],
-  rating: 4.8,
-  reviewCount: 124,
-  inStock: true,
-};
-
 export default function ProductDetail({ 
   id,
   name,
@@ -271,7 +256,7 @@ export default function ProductDetail({
               navigation={true}
               thumbs={{ swiper: thumbsSwiper }}
               modules={[FreeMode, Thumbs]}
-              className="mySwiper2 overflow-hidden rounded-xl border bg-muted"
+              className=" overflow-hidden border bg-muted"
             >
               {
                 images.map((image, index) => {
@@ -299,11 +284,11 @@ export default function ProductDetail({
               {
                 images.map((image, index) => {
                   return (
-                    <SwiperSlide key={index}>
+                    <SwiperSlide key={index} className="border p-2">
                       <img
                         src={image}
                         alt={`${name} thumbnail ${index + 1}`}
-                        className="rounded-lg object-cover!"
+                        className="object-contain!"
                       />
                     </SwiperSlide>
                   )
@@ -317,7 +302,7 @@ export default function ProductDetail({
             <h1 className="text-2xl font-semibold text-foreground sm:text-3xl">{name}</h1>
 
             {/* Rating */}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            {/* <div className="mt-3 flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-0.5" aria-hidden="true">
                 {[...Array(5)].map((_, i) => (
                   <Star
@@ -333,7 +318,7 @@ export default function ProductDetail({
               <span className="text-sm text-muted-foreground">
                 {product.rating} · {product.reviewCount} reviews
               </span>
-            </div>
+            </div> */}
 
             {/* Price */}
             <div className="mt-4 flex flex-wrap items-baseline gap-3">
@@ -448,7 +433,7 @@ export default function ProductDetail({
                       onChange={(event) => getQuantity(Number(event.target.value))} 
                       type="number" 
                       aria-label="Quantity"
-                      className="h-8 w-12 text-center text-sm"
+                      className="h-7 w-12 text-center text-sm"
                     />
                     <Button
                       onClick={incrementQuantity}

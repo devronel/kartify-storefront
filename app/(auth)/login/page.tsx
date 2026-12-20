@@ -56,7 +56,7 @@ export default function Login() {
           <h1 className="text-3xl font-bold text-foreground mb-2">Sign in to your account</h1>
           <p className="text-foreground mb-8">
             New to Kartify?{" "}
-            <Link href="/register" className="text-foreground font-semibold hover:underline">
+            <Link href="/register" className="text-primary font-semibold hover:underline">
               Create an account
             </Link>
           </p>

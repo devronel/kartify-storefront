@@ -105,7 +105,7 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md bg-background">
         
         <DialogHeader>
 
@@ -113,16 +113,18 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
             <svg className="w-8 h-8 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
             </svg>
-            <span className="text-2xl font-bold text-slate-900 tracking-tight">Kartify</span>
+            <span className="text-2xl font-bold text-foreground tracking-tight">Kartify</span>
           </div>
 
-          <h1 className="text-2xl text-center font-bold text-slate-900 mb-2">Sign in to your account</h1>
-          <p className="text-slate-500 mb-8 text-center text-sm">
-            New to Kartify?{" "}
-            <Link href="/register" className="text-slate-900 font-semibold hover:underline">
-              Create an account
-            </Link>
-          </p>
+          <div className="mt-5">
+            <h1 className="text-2xl text-center font-bold text-foreground mb-2">Sign in to your account</h1>
+            <p className="text-foreground mb-8 text-center text-sm">
+              New to Kartify?{" "}
+              <Link href="/register" className="text-primary font-semibold hover:underline">
+                Create an account
+              </Link>
+            </p>
+          </div>
           
           <Button variant={'outline'}>
             <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -139,7 +141,7 @@ export default function LoginModal({ open, onClose }: LoginModalProps) {
               <div className="w-full border-t border-slate-200" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="bg-white px-4 text-slate-400">or sign in with email</span>
+              <span className="bg-background px-4 text-slate-400">or sign in with email</span>
             </div>
           </div>
 

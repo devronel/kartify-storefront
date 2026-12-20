@@ -115,7 +115,7 @@ export default function Form() {
               <h1 className="text-3xl font-bold text-foreground mb-2">Create your account</h1>
               <p className="text-foreground mb-8">
                 Already have an account?{" "}
-                <Link href="/login" className="text-foreground font-semibold hover:underline">
+                <Link href="/login" className="text-primary font-semibold hover:underline">
                   Sign in
                 </Link>
               </p>

@@ -1,4 +1,5 @@
 import { ChangePasswordForm } from "@/components/account/personal-information/change-password-form";
+import EmailVerificationAlert from "@/components/account/personal-information/email-verification-alert";
 import { PersonalInfoForm } from "@/components/account/personal-information/personal-info-form";
 import { ProfileAvatarCard } from "@/components/account/personal-information/profile-avatar-card";
 import { apiServer } from "@/lib/api-server";
@@ -19,6 +20,9 @@ export default async function ProfilePage() {
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6">
+
+      <EmailVerificationAlert />
+
       <ProfileAvatarCard />
       <PersonalInfoForm 
         firstName={payload.firstName}

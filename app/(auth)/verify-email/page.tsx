@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import { apiServer } from "@/lib/api-server";
-import TokenExpired from "@/components/auth/verify-email/token-expired";
-import TokenAlreadyConsumed from "@/components/auth/verify-email/token-already-consumed";
 import { isAxiosError } from "@/lib/api-client";
 import { ApiError } from "@/types/api-error";
 import VerifyEmailAddress from "@/components/auth/verify-email/verify-email-address";
+import InvalidVerificationLink from "@/components/auth/verify-email/invalid-verification-link";
 
 export const metadata = {
   title: "Verify Email",
@@ -35,14 +34,7 @@ export default async function VerifyEmail({ searchParams }: Props) {
   } catch (error: unknown) {
 
     if (isAxiosError<ApiError>(error)) {
-      switch (error.response?.data?.code) {
-        case "TOKEN_EXPIRED":
-          return <TokenExpired />;
-        case "TOKEN_ALREADY_CONSUMED":
-          return <TokenAlreadyConsumed />;
-        default:
-          notFound();
-      }
+      return <InvalidVerificationLink />
     }
 
     notFound();

@@ -4,6 +4,7 @@ export type User = {
   email: string;
   profilePictureUrl: string;
   role: "CUSTOMER" | "ADMIN";
+  isEmailVerified: boolean
 }
 
 export type AuthContextType = {
